@@ -43,6 +43,9 @@ export function setFieldsCommand(model, edits, label = 'Change Property') {
     undo() {
       for (const e of list) model.setField(e.id, e.path, e.before);
     },
+    isNoop() {
+      return list.every((e) => sameValue(e.before, e.after));
+    },
   };
 }
 

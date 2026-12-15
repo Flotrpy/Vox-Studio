@@ -21,6 +21,9 @@ import {
 } from '../ui/fields.js';
 import { COMPONENT_SCHEMAS, PRIMITIVES, TAGS, LAYERS, createComponent, createTransform } from '../../../shared/scene-format.js';
 import { setFieldCommand, setSettingCommand } from '../core/commands.js';
+
+/** Shown when the selected objects disagree about a header field. */
+export const MIXED = '\u2014';
 import { load, save } from '../core/storage.js';
 
 export const SCRIPT_TEMPLATE = `// Called once when Play starts.
@@ -130,7 +133,9 @@ export class InspectorPanel {
       return;
     }
     if (editor.selection.ids.length > 1) {
-      this.content.append(h('div.inspector-note', `${editor.selection.ids.length} objects selected. Showing ${entity.name}.`));
+      this.content.append(
+        h('div.inspector-note', `${editor.selection.ids.length} objects selected. Active, Static, Tag and Layer apply to all of them; everything else shows ${entity.name}.`),
+      );
     }
     this.content.append(this.renderHeader(entity));
     this.content.append(this.renderTransform(entity));
@@ -214,36 +219,45 @@ export class InspectorPanel {
   renderHeader(entity) {
     const { editor } = this;
     const id = entity.id;
+    // Active, Static, Tag and Layer apply to every selected object.
+    const targets = () => {
+      const ids = editor.selection.ids.filter((x) => editor.scene.has(x));
+      return ids.length ? ids : [id];
+    };
+    const shared = (field, mixed) => {
+      const values = targets().map((x) => editor.scene.get(x)?.[field]);
+      return values.every((v) => v === values[0]) ? values[0] : mixed;
+    };
     const active = checkbox({
-      checked: entity.active,
+      checked: shared('active', 'mixed'),
       label: 'Active',
       tip: 'Active: inactive objects and their children are hidden and do not run',
-      onChange: (v) => editor.setField(id, ['active'], v, v ? 'Activate' : 'Deactivate'),
+      onChange: (v) => editor.setFieldOnMany(targets(), ['active'], v, v ? 'Activate' : 'Deactivate'),
     });
     const name = textField({ label: null, get: () => editor.scene.get(id)?.name ?? '', onCommit: (v) => editor.rename(id, v) });
     name.input.classList.add('object-name');
     name.input.setAttribute('aria-label', 'Object name');
     const isStatic = checkbox({
-      checked: entity.static,
+      checked: shared('static', 'mixed'),
       label: 'Static',
-      onChange: (v) => editor.setField(id, ['static'], v, 'Change Static'),
+      onChange: (v) => editor.setFieldOnMany(targets(), ['static'], v, 'Change Static'),
     });
     const tag = dropdownButton({
       label: 'Tag',
-      get: () => editor.scene.get(id)?.tag,
+      get: () => shared('tag', MIXED),
       items: TAGS,
-      onSelect: (v) => editor.setField(id, ['tag'], v, 'Change Tag'),
+      onSelect: (v) => editor.setFieldOnMany(targets(), ['tag'], v, 'Change Tag'),
     });
     const layer = dropdownButton({
       label: 'Layer',
-      get: () => editor.scene.get(id)?.layer,
+      get: () => shared('layer', MIXED),
       items: LAYERS,
-      onSelect: (v) => editor.setField(id, ['layer'], v, 'Change Layer'),
+      onSelect: (v) => editor.setFieldOnMany(targets(), ['layer'], v, 'Change Layer'),
     });
     this.fields.push(
-      { refresh: () => active.set(editor.scene.get(id)?.active) },
+      { refresh: () => active.set(shared('active', 'mixed')) },
       name,
-      { refresh: () => isStatic.set(editor.scene.get(id)?.static) },
+      { refresh: () => isStatic.set(shared('static', 'mixed')) },
       tag,
       layer,
     );

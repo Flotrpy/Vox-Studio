@@ -13,6 +13,7 @@ import {
   deleteEntitiesCommand,
   moveEntitiesCommand,
   setFieldCommand,
+  setFieldsCommand,
   topLevelIds,
 } from './commands.js';
 import { createSceneData } from '../../../shared/scene-format.js';
@@ -105,6 +106,19 @@ export class Editor extends Emitter {
   setField(id, path, value, label) {
     const before = this.scene.getField(id, path);
     this.execute(setFieldCommand(this.scene, id, path, before, value, label));
+  }
+
+  /** Set one field on several objects as a single undo step. Unknown ids are skipped. */
+  setFieldOnMany(ids, path, value, label) {
+    const targets = ids.filter((id) => this.scene.has(id));
+    if (targets.length === 0) return;
+    if (targets.length === 1) {
+      this.setField(targets[0], path, value, label);
+      return;
+    }
+    const edits = targets.map((id) => ({ id, path, before: this.scene.getField(id, path), after: value }));
+    this.execute(setFieldsCommand(this.scene, edits, label));
+    this.history.seal();
   }
 
   // Object operations ---------------------------------------------------------

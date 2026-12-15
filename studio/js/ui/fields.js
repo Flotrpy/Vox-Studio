@@ -282,20 +282,21 @@ export function vector3Field({ label, get, step = 0.05, min, onPreview, onCommit
 }
 
 export function checkbox({ checked = false, onChange, label, tip }) {
-  const el = h('button.check', { type: 'button', role: 'checkbox', 'aria-checked': String(!!checked), 'aria-label': label }, icon('check'));
+  const el = h('button.check', { type: 'button', role: 'checkbox', 'aria-label': label }, icon('check'));
+  // v may be true, false or 'mixed' (the selected objects disagree).
+  const apply = (v) => {
+    el.setAttribute('aria-checked', v === 'mixed' ? 'mixed' : String(!!v));
+    el.classList.toggle('mixed', v === 'mixed');
+  };
+  apply(checked);
   if (tip) tooltip(el, tip);
   el.addEventListener('click', (e) => {
     e.stopPropagation();
     const next = el.getAttribute('aria-checked') !== 'true';
-    el.setAttribute('aria-checked', String(next));
+    apply(next);
     onChange?.(next);
   });
-  return {
-    el,
-    set(v) {
-      el.setAttribute('aria-checked', String(!!v));
-    },
-  };
+  return { el, set: apply };
 }
 
 export function boolField({ label, get, onCommit, tip }) {

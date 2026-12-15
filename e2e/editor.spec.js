@@ -116,3 +116,33 @@ test('Window menu closes and reopens panels', async ({ page }) => {
   await page.click('.menu-item:has-text("Inspector")');
   await expect(page.locator('.panel.inspector')).toBeVisible();
 });
+
+test('with several objects selected, Static, Tag and Layer apply to all of them in one undo step', async ({ page }) => {
+  const ids = await studio(page, () => {
+    const e = window.voxStudio.editor;
+    const a = e.createObject('Cube');
+    const b = e.createObject('Sphere');
+    e.scene.setField(b, ['static'], true);
+    e.selection.set([a, b]);
+    return [a, b];
+  });
+  const staticBox = page.locator('.inspector .static-toggle .check');
+  // The two objects disagree about Static, so the box shows the mixed state.
+  await expect(staticBox).toHaveAttribute('aria-checked', 'mixed');
+  await expect(page.locator('.inspector-note')).toContainText('2 objects selected');
+
+  await staticBox.click();
+  await expect(staticBox).toHaveAttribute('aria-checked', 'true');
+  const staticNow = () => studio(page, (ids) => ids.map((id) => window.voxStudio.editor.scene.get(id).static), ids);
+  expect(await staticNow()).toEqual([true, true]);
+
+  await page.locator('.inspector .dropdown-field[aria-label="Tag"]').click();
+  await page.locator('.menu-item:has-text("Player")').click();
+  const tags = () => studio(page, (ids) => ids.map((id) => window.voxStudio.editor.scene.get(id).tag), ids);
+  expect(await tags()).toEqual(['Player', 'Player']);
+
+  await page.keyboard.press('Control+z');
+  expect(await tags()).toEqual(['Untagged', 'Untagged']);
+  await page.keyboard.press('Control+z');
+  expect(await staticNow()).toEqual([false, true]);
+});

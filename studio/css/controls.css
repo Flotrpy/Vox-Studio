@@ -232,8 +232,12 @@ textarea.input {
 
 .check.mixed::after {
   content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 8px;
   height: 2px;
+  transform: translate(-50%, -50%);
   background: var(--text-strong);
 }
 
