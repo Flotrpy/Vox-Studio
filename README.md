@@ -1,7 +1,7 @@
 # Vox Studio
 
 [![CI](https://github.com/Flotrpy/Vox-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Flotrpy/Vox-Studio/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-0.1.0-8b5cf6)
+![version](https://img.shields.io/badge/version-0.2.0-8b5cf6)
 [![node](https://img.shields.io/badge/node-20%2B-5fa04e?logo=nodedotjs&logoColor=white)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-97ca00)](LICENSE)
 
@@ -11,7 +11,7 @@
 ![bundler](https://img.shields.io/badge/bundler-none-lightgrey)
 ![live updates](https://img.shields.io/badge/live%20updates-Server--Sent%20Events-5ba3e6)
 
-[![tests](https://img.shields.io/badge/tests-114%20unit%20%C2%B7%2030%20browser-44cc11)](#tests)
+[![tests](https://img.shields.io/badge/tests-120%20unit%20%C2%B7%2031%20browser-44cc11)](#tests)
 [![browser tests](https://img.shields.io/badge/browser%20tests-Playwright-2ead33?logo=playwright&logoColor=white)](playwright.config.js)
 ![test runner](https://img.shields.io/badge/test%20runner-node%20----test-339933?logo=nodedotjs&logoColor=white)
 [![security](https://img.shields.io/badge/security-threat%20model-6f42c1)](SECURITY.md)
@@ -41,7 +41,7 @@ npm start            # same as: node agent/agent.js
 The console prints something like:
 
 ```
-Vox Agent v0.1.0
+Vox Agent v0.2.0
 
   Studio URL   http://127.0.0.1:8787/#token=Qv8l0iEgw-XKRIvkQzEns8gJGIEO_NukxZ1Mbzn8U_c
   Pairing      Qv8l0iEgw-XKRIvkQzEns8gJGIEO_NukxZ1Mbzn8U_c
@@ -91,7 +91,8 @@ The layout follows the arrangement most game editor users already know:
   aspect ratio dropdown and a stats overlay.
 - **Inspector** (right): active checkbox, name, Static, Tag, Layer, component
   foldouts with enable checkboxes and overflow menus, Vector3 fields with
-  drag-to-scrub X/Y/Z labels, color fields, Add Component.
+  drag-to-scrub X/Y/Z labels, color fields, Add Component. With several objects
+  selected, Active, Static, Tag and Layer apply to all of them in one undo step.
 - **Project / Console** (bottom): folder tree, breadcrumb, asset grid with
   zoom slider (far left switches to a list), search; console with Clear,
   Collapse, Clear on Play, Error Pause and per-type filters with counts.
@@ -228,7 +229,7 @@ shared format code and the agent fit together.
 
 - Rotated (oriented) box colliders and rigid body rotation
 - Textures and materials in glTF import; texture assets in the Project panel
-- Prefabs and multi-object editing in the Inspector
+- Prefabs, and multi-object editing of components (Active, Static, Tag and Layer already apply to every selected object)
 - Audio sources and listeners
 - Multiple scenes in one build, scene loading from scripts
 - Lightmapping and baked ambient occlusion jobs in the agent
