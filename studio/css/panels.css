@@ -885,12 +885,14 @@ body.playing .viewport {
 .orientation-label {
   margin-top: -4px;
   padding: 0 4px;
-  color: var(--text);
+  /* Drawn over the 3D view, which is dark in both themes. */
+  color: rgba(236, 240, 245, 0.88);
   font-size: var(--font-size-small);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .orientation-label:hover {
-  color: var(--text-strong);
+  color: #ffffff;
 }
 
 .marquee {
