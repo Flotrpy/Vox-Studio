@@ -43,3 +43,9 @@ THE SOFTWARE.
 
 Everything else in this repository (code, icons, logo, styles) is original
 work under the project's MIT license.
+
+## Inter and JetBrains Mono
+
+- Files: `studio/vendor/fonts/*.woff2` (Latin subsets from the `@fontsource` packages, unmodified)
+- Sources: https://github.com/rsms/inter and https://github.com/JetBrains/JetBrainsMono
+- License: SIL Open Font License 1.1, texts in `studio/vendor/fonts/LICENSE-Inter.txt` and `LICENSE-JetBrainsMono.txt`

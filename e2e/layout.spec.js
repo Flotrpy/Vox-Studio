@@ -32,21 +32,21 @@ for (const size of SIZES) {
       expect(dims.sh).toBeLessThanOrEqual(dims.h);
     });
 
-    test('frame bars have the reference heights', async ({ page }) => {
-      expect((await box(page, '#menubar')).height).toBe(22);
-      expect((await box(page, '#toolbar')).height).toBe(32);
-      expect((await box(page, '#statusbar')).height).toBe(20);
-      expect((await box(page, '.dock-tabbar')).height).toBe(20);
-      expect((await box(page, '.hierarchy .panel-toolbar')).height).toBe(21);
+    test('frame bars have the design heights', async ({ page }) => {
+      expect((await box(page, '#menubar')).height).toBe(26);
+      expect((await box(page, '#toolbar')).height).toBe(36);
+      expect((await box(page, '#statusbar')).height).toBe(22);
+      expect((await box(page, '.dock-tabbar')).height).toBe(24);
+      expect((await box(page, '.hierarchy .panel-toolbar')).height).toBe(24);
     });
 
     test('rows and fields are dense', async ({ page }) => {
       await page.evaluate(() => window.voxStudio.editor.selection.select(window.voxStudio.editor.scene.roots[0]));
-      expect((await box(page, '.hierarchy .tree-row[data-id]')).height).toBe(18);
+      expect((await box(page, '.hierarchy .tree-row[data-id]')).height).toBe(20);
       const field = await box(page, '.inspector .field-row');
-      expect(field.height).toBeGreaterThanOrEqual(18);
-      expect(field.height).toBeLessThanOrEqual(20);
-      expect((await box(page, '.inspector .input.number')).height).toBe(18);
+      expect(field.height).toBeGreaterThanOrEqual(20);
+      expect(field.height).toBeLessThanOrEqual(22);
+      expect((await box(page, '.inspector .input.number')).height).toBe(20);
       expect((await box(page, '.component-header')).height).toBe(22);
     });
 

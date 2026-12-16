@@ -3,61 +3,61 @@
 
 :root {
   /* Surfaces */
-  --window-bg: #282828;
-  --panel-bg: #383838;
-  --header-bg: #2B2B2B;
-  --tab-active-bg: #383838;
-  --tab-hover-bg: #323232;
-  --tab-accent: #3F7CB8;
-  --panel-toolbar-bg: #3C3C3C;
-  --main-toolbar-bg: #191919;
-  --menubar-bg: #282828;
-  --statusbar-bg: #191919;
-  --foldout-bg: #3E3E3E;
-  --row-alt-bg: #3C3C3C;
-  --viewport-bg: #303030;
+  --window-bg: #14161a;
+  --panel-bg: #1b1e23;
+  --header-bg: #16181c;
+  --tab-active-bg: #1b1e23;
+  --tab-hover-bg: #1f2227;
+  --tab-accent: #4f8cff;
+  --panel-toolbar-bg: #1f2227;
+  --main-toolbar-bg: #101215;
+  --menubar-bg: #14161a;
+  --statusbar-bg: #101215;
+  --foldout-bg: #1e2126;
+  --row-alt-bg: #1e2126;
+  --viewport-bg: #1f2227;
 
   /* Inputs */
-  --input-bg: #2A2A2A;
-  --input-border: #1A1A1A;
-  --input-text: #D2D2D2;
-  --input-focus-border: #3F7CB8;
+  --input-bg: #111316;
+  --input-border: #2c3139;
+  --input-text: #e0e4ea;
+  --input-focus-border: #4f8cff;
 
   /* Lines */
-  --border: #191919;
-  --separator: #191919;
-  --indent-guide: #4A4A4A;
+  --border: #2a2e35;
+  --separator: #2a2e35;
+  --indent-guide: #343a43;
 
   /* Rows */
-  --row-hover: #4A4A4A;
-  --row-selected: #2C5D87;
-  --row-selected-unfocused: #4D4D4D;
+  --row-hover: #252a31;
+  --row-selected: #2b58a6;
+  --row-selected-unfocused: #2d333b;
 
   /* Text */
-  --text: #C8C8C8;
-  --text-strong: #E6E6E6;
-  --text-disabled: #7A7A7A;
+  --text: #bcc3cd;
+  --text-strong: #eef1f5;
+  --text-disabled: #737b86;
   --text-inverse: #FFFFFF;
-  --icon: #C4C4C4;
-  --icon-disabled: #6E6E6E;
+  --icon: #b4bbc6;
+  --icon-disabled: #69717c;
 
   /* Buttons */
-  --button-bg: #585858;
-  --button-border: #303030;
-  --button-hover: #676767;
-  --button-pressed: #46607C;
-  --tool-bg: #383838;
-  --tool-hover: #464646;
-  --tool-on: #46607C;
-  --tool-border: #0F0F0F;
+  --button-bg: #292e36;
+  --button-border: #3a414b;
+  --button-hover: #333944;
+  --button-pressed: #2d4f87;
+  --tool-bg: #1f2227;
+  --tool-hover: #2a2f37;
+  --tool-on: #2b4d85;
+  --tool-border: #2a2e35;
 
   /* Menus and popups */
-  --menu-bg: #383838;
-  --menu-border: #191919;
-  --menu-hover: #2C5D87;
-  --tooltip-bg: #1E1E1E;
-  --tooltip-border: #4A4A4A;
-  --overlay-fill: rgba(63, 124, 184, 0.25);
+  --menu-bg: #1f2328;
+  --menu-border: #323843;
+  --menu-hover: #2b58a6;
+  --tooltip-bg: #101215;
+  --tooltip-border: #3a414b;
+  --overlay-fill: rgba(79, 140, 255, 0.25);
 
   /* Axes */
   --axis-x: #DB2C21;
@@ -66,151 +66,151 @@
   --axis-hover: #F6D33C;
 
   /* Console */
-  --log-info: #C8C8C8;
-  --log-warning: #E8B53B;
-  --log-error: #E0533F;
+  --log-info: #bcc3cd;
+  --log-warning: #e8b53b;
+  --log-error: #ff7a66;
 
   /* Status colors */
-  --ok: #6CA544;
-  --off: #8A8A8A;
-  --warn: #E8B53B;
+  --ok: #4cc38a;
+  --off: #8a929d;
+  --warn: #e8b53b;
 
   /* Play mode */
-  --play-toolbar-bg: #1E2833;
-  --play-border: #3F6A96;
+  --play-toolbar-bg: #14233a;
+  --play-border: #3b6bb5;
 
   /* Control details */
-  --scrollbar: #5E5E5E;
-  --scrollbar-hover: #6E6E6E;
-  --tb-on-bg: #4F4F4F;
-  --input-hover-border: #101010;
-  --check-hover-bg: #333333;
-  --dropdown-bg: #515151;
-  --dropdown-border: #242424;
-  --dropdown-hover: #5A5A5A;
-  --slider-track: #5E5E5E;
-  --slider-thumb: #999999;
-  --slider-thumb-border: #1F1F1F;
-  --slider-thumb-hover: #B4B4B4;
-  --shadow: rgba(0, 0, 0, 0.35);
-  --backdrop: rgba(0, 0, 0, 0.3);
-  --menu-active-shortcut: #D8E4F0;
-  --menu-separator: #4A4A4A;
-  --scene-row-hover: #424242;
-  --foldout-top: #474747;
-  --foldout-hover: #454545;
-  --code-bg: #232323;
-  --asset-icon: #A9A9A9;
-  --folder: #B9A06B;
-  --badge-bg: #5A5A5A;
-  --table-line: #424242;
-  --meter: #5B7EA6;
+  --scrollbar: #3a414b;
+  --scrollbar-hover: #4b535f;
+  --tb-on-bg: #2f3640;
+  --input-hover-border: #4b535f;
+  --check-hover-bg: #181b20;
+  --dropdown-bg: #292e36;
+  --dropdown-border: #3a414b;
+  --dropdown-hover: #333944;
+  --slider-track: #3a414b;
+  --slider-thumb: #aab2bd;
+  --slider-thumb-border: #14161a;
+  --slider-thumb-hover: #cdd3db;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --backdrop: rgba(0, 0, 0, 0.4);
+  --menu-active-shortcut: #dbe6ff;
+  --menu-separator: #323843;
+  --scene-row-hover: #252a31;
+  --foldout-top: #262b32;
+  --foldout-hover: #232830;
+  --code-bg: #111316;
+  --asset-icon: #98a1ad;
+  --folder: #c4a35f;
+  --badge-bg: #343a44;
+  --table-line: #2a2f36;
+  --meter: #5b8def;
 
   /* Focus */
-  --focus-ring: #4D90D8;
+  --focus-ring: #6aa0ff;
 
   /* Type */
-  --font-ui: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --font-ui: "Inter Variable", Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace;
   --font-size: 12px;
   --font-size-small: 11px;
 
   /* Metrics */
-  --radius: 2px;
-  --row-height: 18px;
-  --field-height: 18px;
-  --menubar-height: 22px;
-  --main-toolbar-height: 32px;
-  --statusbar-height: 20px;
-  --tab-height: 20px;
-  --panel-toolbar-height: 21px;
-  --splitter-size: 3px;
+  --radius: 3px;
+  --row-height: 20px;
+  --field-height: 20px;
+  --menubar-height: 26px;
+  --main-toolbar-height: 36px;
+  --statusbar-height: 22px;
+  --tab-height: 24px;
+  --panel-toolbar-height: 24px;
+  --splitter-size: 4px;
   --indent: 14px;
   --label-width: 40%;
 }
 
 /* Light theme (Edit > Preferences > Theme). Same structure, lighter greys. */
 :root[data-theme="light"] {
-  --window-bg: #A5A5A5;
-  --panel-bg: #C8C8C8;
-  --header-bg: #A5A5A5;
-  --tab-active-bg: #C8C8C8;
-  --tab-hover-bg: #B4B4B4;
-  --tab-accent: #3A72B0;
-  --panel-toolbar-bg: #CBCBCB;
-  --main-toolbar-bg: #A9A9A9;
-  --menubar-bg: #D6D6D6;
-  --statusbar-bg: #A9A9A9;
-  --foldout-bg: #D3D3D3;
-  --row-alt-bg: #C2C2C2;
-  --viewport-bg: #7F7F7F;
+  --window-bg: #dfe3e8;
+  --panel-bg: #f6f7f9;
+  --header-bg: #e4e7ec;
+  --tab-active-bg: #f6f7f9;
+  --tab-hover-bg: #eceef2;
+  --tab-accent: #2f6fdb;
+  --panel-toolbar-bg: #eef0f3;
+  --main-toolbar-bg: #e4e7ec;
+  --menubar-bg: #f1f3f6;
+  --statusbar-bg: #e4e7ec;
+  --foldout-bg: #fafbfc;
+  --row-alt-bg: #f1f3f6;
+  --viewport-bg: #cdd3da;
 
-  --input-bg: #F0F0F0;
-  --input-border: #999999;
-  --input-text: #090909;
-  --input-focus-border: #3A72B0;
+  --input-bg: #ffffff;
+  --input-border: #bcc3cc;
+  --input-text: #12161b;
+  --input-focus-border: #2f6fdb;
 
-  --border: #999999;
-  --separator: #999999;
-  --indent-guide: #A0A0A0;
+  --border: #c9cfd7;
+  --separator: #c9cfd7;
+  --indent-guide: #d0d5dc;
 
-  --row-hover: #B2B2B2;
-  --row-selected: #3A72B0;
-  --row-selected-unfocused: #8E8E8E;
+  --row-hover: #e3e7ec;
+  --row-selected: #2f6fdb;
+  --row-selected-unfocused: #ccd2da;
 
-  --text: #090909;
-  --text-strong: #000000;
-  --text-disabled: #6B6B6B;
+  --text: #1c2229;
+  --text-strong: #0a0d10;
+  --text-disabled: #697380;
   --text-inverse: #FFFFFF;
-  --icon: #3A3A3A;
-  --icon-disabled: #858585;
+  --icon: #39414b;
+  --icon-disabled: #8a929d;
 
-  --button-bg: #E4E4E4;
-  --button-border: #999999;
-  --button-hover: #ECECEC;
-  --button-pressed: #96C3FB;
-  --tool-bg: #E4E4E4;
-  --tool-hover: #EDEDED;
-  --tool-on: #96C3FB;
-  --tool-border: #8A8A8A;
+  --button-bg: #ffffff;
+  --button-border: #bcc3cc;
+  --button-hover: #f1f3f6;
+  --button-pressed: #cfe0fb;
+  --tool-bg: #f6f7f9;
+  --tool-hover: #ffffff;
+  --tool-on: #d2e2fc;
+  --tool-border: #bcc3cc;
 
-  --menu-bg: #F2F2F2;
-  --menu-border: #999999;
-  --menu-hover: #3A72B0;
-  --tooltip-bg: #F6F6F6;
-  --tooltip-border: #8A8A8A;
-  --overlay-fill: rgba(58, 114, 176, 0.25);
+  --menu-bg: #ffffff;
+  --menu-border: #bcc3cc;
+  --menu-hover: #2f6fdb;
+  --tooltip-bg: #ffffff;
+  --tooltip-border: #bcc3cc;
+  --overlay-fill: rgba(47, 111, 219, 0.25);
 
-  --log-warning: #A86F00;
-  --log-error: #C0291A;
+  --log-warning: #8f5b00;
+  --log-error: #b3261e;
 
-  --play-toolbar-bg: #9DB0C4;
-  --play-border: #3A72B0;
+  --play-toolbar-bg: #c5d6ee;
+  --play-border: #2f6fdb;
 
-  --scrollbar: #A0A0A0;
-  --scrollbar-hover: #8C8C8C;
-  --tb-on-bg: #B0B0B0;
-  --input-hover-border: #707070;
-  --check-hover-bg: #FFFFFF;
-  --dropdown-bg: #E4E4E4;
-  --dropdown-border: #999999;
-  --dropdown-hover: #EDEDED;
-  --slider-track: #8F8F8F;
-  --slider-thumb: #F0F0F0;
-  --slider-thumb-border: #6F6F6F;
-  --slider-thumb-hover: #FFFFFF;
-  --shadow: rgba(0, 0, 0, 0.25);
-  --backdrop: rgba(0, 0, 0, 0.2);
-  --menu-active-shortcut: #E6EEF7;
-  --menu-separator: #C4C4C4;
-  --scene-row-hover: #BDBDBD;
-  --foldout-top: #B5B5B5;
-  --foldout-hover: #DCDCDC;
-  --code-bg: #FAFAFA;
-  --asset-icon: #4F4F4F;
-  --folder: #8A6D2E;
-  --badge-bg: #A8A8A8;
-  --table-line: #B5B5B5;
-  --meter: #3A72B0;
-  --focus-ring: #2F6DB5;
+  --scrollbar: #b8bfc8;
+  --scrollbar-hover: #9ca4af;
+  --tb-on-bg: #d4d9e0;
+  --input-hover-border: #7d8693;
+  --check-hover-bg: #ffffff;
+  --dropdown-bg: #ffffff;
+  --dropdown-border: #bcc3cc;
+  --dropdown-hover: #f1f3f6;
+  --slider-track: #aab2bd;
+  --slider-thumb: #ffffff;
+  --slider-thumb-border: #7d8693;
+  --slider-thumb-hover: #ffffff;
+  --shadow: rgba(20, 30, 45, 0.2);
+  --backdrop: rgba(20, 30, 45, 0.2);
+  --menu-active-shortcut: #e6eefb;
+  --menu-separator: #d5dae1;
+  --scene-row-hover: #e3e7ec;
+  --foldout-top: #e9ecf0;
+  --foldout-hover: #f0f2f5;
+  --code-bg: #fafbfc;
+  --asset-icon: #4a535e;
+  --folder: #8a6a22;
+  --badge-bg: #d2d8df;
+  --table-line: #d5dae1;
+  --meter: #2f6fdb;
+  --focus-ring: #1f5fcf;
 }
